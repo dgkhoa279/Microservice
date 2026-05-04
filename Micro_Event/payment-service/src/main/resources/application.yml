@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  cloud:
+    function:
+      definition: processPayment
+    stream:
+      bindings:
+        processPayment-in-0:
+          destination: booking-created
+          group: payment-group
+        processPayment-out-0:
+          destination: payment-processed
+
+server:
+  port: 8084
+
+eureka:
+  client:
+    enabled: false

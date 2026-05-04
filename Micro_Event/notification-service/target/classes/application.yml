@@ -1,0 +1,23 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: notification-service
+  cloud:
+    function:
+      definition: consumePaymentResult
+    stream:
+      bindings:
+        consumePaymentResult-in-0:
+          destination: payment-processed
+          group: notification-group
+      rabbit:
+        bindings:
+          consumePaymentResult-in-0:
+            consumer:
+              auto-bind-dlq: true
+
+eureka:
+  client:
+    enabled: false
